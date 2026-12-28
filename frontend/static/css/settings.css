@@ -25,18 +25,15 @@ body { display: flex; height: 100vh; overflow: hidden; }
 .settings_section { max-width: 600px; }
 
 .section_header { margin-bottom: 20px; }
-.section_title { font-size: 16px; font-weight: 600; color: var(--on-surface); letter-spacing: -0.01em; }
+.section_title { font-family: var(--font-display); font-size: 22px; font-weight: 500; color: var(--on-surface); }
 .section_sub { font-size: 13px; color: var(--on-muted); margin-top: 4px; }
 .danger_title { color: var(--error); }
 
 .settings_form {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 24px;
     display: flex;
     flex-direction: column;
     gap: 18px;
+    padding-top: 4px;
 }
 
 .form_group { display: flex; flex-direction: column; gap: 6px; }
@@ -77,17 +74,14 @@ body { display: flex; height: 100vh; overflow: hidden; }
 .danger_section .section_title { color: var(--error); }
 
 .danger_card {
-    background: var(--surface);
-    border: 1px solid var(--error-tint);
-    border-radius: 4px;
-    overflow: hidden;
+    border-top: 1px solid var(--error);
 }
 .danger_item {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    padding: 20px 24px;
+    padding: 16px 0;
 }
 .danger_item_title { font-size: 14px; font-weight: 600; color: var(--on-surface); margin-bottom: 4px; }
 .danger_item_desc { font-size: 13px; color: var(--on-muted); line-height: 1.5; }

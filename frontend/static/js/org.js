@@ -161,6 +161,7 @@ async function init() {
     await renderActivity(activities);
 
     document.getElementById("org_name_title").textContent = org.name;
+    document.getElementById("org_desc").textContent = org.desc ?? "";
     document.getElementById("breadcrumb_org_name").textContent = org.name;
 
     //teams modal

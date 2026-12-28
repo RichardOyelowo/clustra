@@ -39,37 +39,20 @@ body { display: flex; height: 100vh; overflow: hidden; }
 .milestones_list { display: flex; flex-direction: column; gap: 12px; }
 
 .milestone_item {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 20px 24px;
+    padding: 18px 0;
+    border-top: 1px solid var(--border);
     display: flex;
     align-items: flex-start;
     gap: 16px;
-    transition: all 0.15s;
     position: relative;
-    overflow: hidden;
 }
 .milestone_item::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 3px;
-    background: var(--primary);
+    content: none;
 }
 .milestone_item:hover { border-color: var(--border-bright); background: var(--surface-high); }
 
 .milestone_icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 4px;
-    background: var(--primary-glow);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    color: var(--primary);
-    font-size: 18px;
+    display: none;
 }
 
 .milestone_body { flex: 1; min-width: 0; }
@@ -129,3 +112,7 @@ input[type="date"] {
     transition: border-color 0.15s;
 }
 input[type="date"]:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); }
+
+.milestones_list > .milestone_item:last-child {
+    border-bottom: 1px solid var(--border);
+}

@@ -447,3 +447,16 @@ select:focus {
         grid-column: span 12;
     }
 }
+
+@media (max-width: 640px) {
+    .dash_title_row {
+        flex-wrap: wrap;
+    }
+    .health_chips {
+        width: 100%;
+    }
+    .health_chip {
+        flex: 1;
+        min-width: 0;
+    }
+}

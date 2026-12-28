@@ -2,6 +2,19 @@
 
 All notable changes to Clustra are documented here.
 
+## [1.2.1] - 2026-12-28
+
+### Changed
+
+- Teams, projects, tasks, milestones, labels and settings pages flattened to match the organisation page: ruled sections instead of boxes, table headers as a rule, figures in the display face, icon tiles removed.
+- Names, titles and descriptions render with a capital first letter. The API lowercases every string it stores (`app/utils/normalization.py`); the old `text-transform: capitalize` on `body` had hidden that, and removing it in 1.2.0 exposed lowercase text everywhere. Slugs, emails and ids are untouched.
+- Phone widths: the top bar wraps instead of squeezing the filters to nothing, and the organisation header stacks its figures under the title.
+- README screenshots retaken from a running instance.
+
+### Fixed
+
+- The organisation page never filled its subtitle; it now shows the description under the title.
+
 ## [1.2.0] - 2026-12-28
 
 ### Changed

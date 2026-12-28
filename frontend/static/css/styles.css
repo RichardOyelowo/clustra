@@ -269,3 +269,40 @@ button[type="submit"]:hover,
     text-underline-offset: 0.2em;
     font-weight: 500;
 }
+
+/* The API stores every string lowercased (app/utils/normalization.py). Names,
+   titles and descriptions get a capital first letter here; slugs, emails and
+   ids keep their stored form. */
+.dash_title, .dash_sub, .project_name, .project_desc, .task_title, .milestone_desc,
+.org_name, .org_desc, .col_title, #org_desc {
+    display: block;
+}
+.breadcrumb_current, .breadcrumb_link, span.team_name_cell {
+    display: inline-block;
+}
+.dash_title::first-letter, .breadcrumb_current::first-letter, .breadcrumb_link::first-letter,
+.team_name_cell::first-letter, .team_desc_cell::first-letter, .dash_sub::first-letter,
+.project_name::first-letter, .project_desc::first-letter, .task_title::first-letter,
+.task_title_cell::first-letter, .milestone_desc::first-letter,
+.org_name::first-letter, .org_desc::first-letter, .col_title::first-letter, .switcher_btn::first-letter,
+.info_value:not(.mono)::first-letter, #info_desc::first-letter, #org_desc::first-letter {
+    text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+    .main .page_header, header.page_header {
+        height: auto;
+        min-height: 52px;
+        flex-wrap: wrap;
+        padding: 10px 16px;
+        row-gap: 10px;
+    }
+    .main .header_actions, .page_header .header_actions {
+        margin-left: 0;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+    .main .content, main.content {
+        padding: 20px 16px;
+    }
+}

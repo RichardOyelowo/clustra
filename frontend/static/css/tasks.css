@@ -55,10 +55,7 @@ body { display: flex; height: 100vh; overflow: hidden; }
 .content { flex: 1; overflow-y: auto; padding: 24px; background: var(--bg); }
 
 .tasks_table_wrap {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    overflow: hidden;
+    overflow-x: auto;
 }
 .tasks_table {
     width: 100%;
@@ -66,8 +63,7 @@ body { display: flex; height: 100vh; overflow: hidden; }
     font-size: 13px;
 }
 .tasks_table thead {
-    background: var(--surface-high);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-strong);
 }
 .tasks_table th {
     padding: 10px 16px;
