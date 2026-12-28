@@ -2,6 +2,22 @@
 
 All notable changes to Clustra are documented here.
 
+## [1.1.0] - 2026-12-28
+
+### Fixed
+
+- The Docker image did not include the frontend directory, and `main.py` mounts `frontend/static` at import time, so the container failed on startup. The image now copies `frontend/`.
+- `requirements.txt` asked for `sqlalchemy` without the `asyncio` extra. SQLAlchemy 2.1 no longer installs greenlet by default and the async engine needs it, so a fresh install could not start. The extra is now explicit.
+- `docker-compose.yml` was an empty file. It now starts Postgres 16 with a volume and a health check, and the app waits on it.
+
+### Added
+
+- CI. The workflow directory had been excluded by `.gitignore`, so GitHub never had one. The job applies the migrations to an empty Postgres 16, runs the 63 tests, and builds the image.
+
+### Changed
+
+- README: CI badge, current test count, compose instructions, no em dashes.
+
 ## [1.0.0] - 2026-07-28
 
 First tagged release. Multi-tenant project management API and frontend, complete backend, functional frontend, connected end to end.
