@@ -1,16 +1,75 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap");
 
+/*
+ * Tokens. Light is the default; the dark block redefines the same names.
+ * Page stylesheets use these names only. No raw colour values elsewhere.
+ */
 :root {
-    --bg: #051424;
-    --surface: #122131;
-    --surface-high: #1c2b3c;
-    --border: #1e3248;
-    --border-bright: #2e445a;
-    --on-surface: #d4e4fa;
-    --on-muted: #7a93aa;
-    --primary: #38bdf8;
-    --primary-glow: rgba(56, 189, 248, 0.12);
-    --error: #ef4444;
+    color-scheme: light;
+
+    --bg: #f5f3ee;
+    --surface: #f5f3ee;
+    --surface-high: #ebe8e0;
+    --field: #ffffff;
+    --border: #dbd7ce;
+    --border-bright: #c9c4b8;
+    --border-strong: #17222c;
+
+    --on-surface: #17222c;
+    --on-muted: #4b5763;
+    --on-faint: #8a9299;
+    --on-primary: #f5f3ee;
+
+    --primary: #17222c;
+    --primary-hover: #2b4a8b;
+    --primary-glow: #e0e6f2;
+    --link: #2b4a8b;
+    --amber: #d9a441;
+
+    --ok: #1e6b46;
+    --ok-tint: #e2efe7;
+    --warn: #8a5a00;
+    --warn-tint: #f6ecd6;
+    --high: #b3261e;
+    --error: #b3261e;
+    --error-tint: #f6e1df;
+
+    --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+    --font-text: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+
+        --bg: #141a20;
+        --surface: #141a20;
+        --surface-high: #1c242c;
+        --field: #1c242c;
+        --border: #2b343d;
+        --border-bright: #3a444e;
+        --border-strong: #e8e6df;
+
+        --on-surface: #e8e6df;
+        --on-muted: #a4a39c;
+        --on-faint: #6f7680;
+        --on-primary: #141a20;
+
+        --primary: #e8e6df;
+        --primary-hover: #8fb0ee;
+        --primary-glow: #243246;
+        --link: #8fb0ee;
+        --amber: #e2b45e;
+
+        --ok: #6fcf97;
+        --ok-tint: #1b2e24;
+        --warn: #e2b45e;
+        --warn-tint: #30281a;
+        --high: #f08a84;
+        --error: #f08a84;
+        --error-tint: #35201f;
+    }
 }
 
 * {
@@ -21,64 +80,79 @@
 
 body {
     background-color: var(--bg);
-    font-family: "Inter", sans-serif;
+    font-family: var(--font-text);
     color: var(--on-surface);
     min-height: 100vh;
-    text-transform: capitalize;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+.dash_title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    color: var(--on-surface);
+}
+
+a {
+    color: var(--link);
 }
 
 /* shared form styles (used by login/signup/modals) */
 input,
-textarea {
+textarea,
+select {
     width: 100%;
+    min-height: 44px;
     padding: 10px 14px;
-    background: var(--bg);
+    background: var(--field);
     border: 1px solid var(--border-bright);
-    border-radius: 6px;
+    border-radius: 3px;
     color: var(--on-surface);
-    font-size: 14px;
+    font-size: 15px;
     font-family: inherit;
     outline: none;
-    transition:
-        border-color 0.15s,
-        box-shadow 0.15s;
+    transition: border-color 0.15s;
     resize: vertical;
 }
 input::placeholder,
 textarea::placeholder {
-    color: var(--on-muted);
+    color: var(--on-faint);
 }
 input:focus,
-textarea:focus {
-    border-color: var(--primary);
+textarea:focus,
+select:focus {
+    border-color: var(--link);
     box-shadow: 0 0 0 3px var(--primary-glow);
 }
 
 button[type="submit"],
 .btn-primary {
-    padding: 11px;
+    min-height: 44px;
+    padding: 0 20px;
     background: var(--primary);
-    color: #001e2c;
-    border: none;
-    border-radius: 6px;
+    color: var(--on-primary);
+    border: 1px solid var(--primary);
+    border-radius: 3px;
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 500;
     font-family: inherit;
     cursor: pointer;
-    transition:
-        background 0.15s,
-        transform 0.1s;
+    transition: background 0.15s, border-color 0.15s;
 }
 button[type="submit"]:hover,
 .btn-primary:hover {
-    background: #7dd3fc;
-    transform: translateY(-1px);
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
 }
 
-/* navbar (used on every page after login) */
+/* navbar (organisations page) */
 .navbar {
-    height: 64px;
-    background: var(--surface);
+    height: 60px;
+    background: var(--bg);
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
@@ -89,49 +163,50 @@ button[type="submit"]:hover,
     z-index: 10;
 }
 .nav-brand {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--primary);
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--on-surface);
+    letter-spacing: -0.015em;
 }
 
 #logout_btn, .logout_btn {
-    padding: 9px 18px;
+    min-height: 36px;
+    padding: 0 14px;
     background: transparent;
     border: 1px solid var(--border-bright);
-    border-radius: 6px;
+    border-radius: 3px;
     color: var(--on-muted);
     font-size: 14px;
     font-weight: 500;
     font-family: inherit;
     cursor: pointer;
-    transition: all 0.15s;
+    transition: border-color 0.15s, color 0.15s;
 }
 
 .logout_btn:hover {
-    border-color: var(--error);
-    color: var(--error);
+    border-color: var(--on-surface);
+    color: var(--on-surface);
 }
 
 /* modal (used on every page with create/edit forms) */
 .modal {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(23, 34, 44, 0.45);
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 100;
-    backdrop-filter: blur(4px);
 }
 .hidden {
     display: none;
 }
 .modal_content {
-    background: var(--surface);
-    border: 1px solid var(--border-bright);
-    border-radius: 12px;
-    padding: 40px;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    padding: 32px;
     width: 100%;
     max-width: 520px;
     display: flex;
@@ -139,10 +214,20 @@ button[type="submit"]:hover,
     gap: 20px;
 }
 .modal_content h2 {
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--on-surface);
-    letter-spacing: -0.02em;
+    font-size: 26px;
+}
+.modal_content h2::after {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 3px;
+    margin-top: 12px;
+    background: var(--amber);
+}
+.modal_content form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 .modal_content textarea {
     min-height: 80px;
@@ -151,37 +236,36 @@ button[type="submit"]:hover,
     display: flex;
     gap: 10px;
     justify-content: flex-end;
+    padding-top: 8px;
 }
 .modal_actions button[type="button"] {
-    padding: 11px 20px;
+    min-height: 44px;
+    padding: 0 20px;
     background: transparent;
     border: 1px solid var(--border-bright);
-    border-radius: 6px;
+    border-radius: 3px;
     color: var(--on-muted);
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 500;
     font-family: inherit;
     cursor: pointer;
-    transition: all 0.15s;
+    transition: border-color 0.15s, color 0.15s;
 }
 .modal_actions button[type="button"]:hover {
-    border-color: var(--on-muted);
+    border-color: var(--on-surface);
     color: var(--on-surface);
-}
-.modal_actions button[type="submit"] {
-    padding: 11px 24px;
 }
 
 .empty_state {
-    text-align: center;
+    text-align: left;
     color: var(--on-muted);
     font-size: 14px;
-    padding: 60px 20px;
+    padding: 32px 0;
     width: 100%;
 }
 .empty_state a {
-    color: var(--primary);
-    text-decoration: none;
-    font-weight: 600;
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    font-weight: 500;
 }
-.empty_state a:hover { text-decoration: underline; }

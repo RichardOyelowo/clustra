@@ -1,6 +1,5 @@
 @import url("/static/css/styles.css");
 @import url("/static/css/sidebar.css");
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap");
 
 /* ── LAYOUT ── */
 body {
@@ -21,7 +20,7 @@ body {
 /* ── HEADER ── */
 .org_header {
     height: 52px;
-    background: #0d1c2d;
+    background: var(--bg);
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
@@ -35,7 +34,7 @@ body {
     align-items: center;
     gap: 6px;
     font-size: 12px;
-    font-family: "JetBrains Mono", monospace;
+    font-family: var(--font-mono);
 }
 .breadcrumb_link {
     color: var(--on-muted);
@@ -46,7 +45,7 @@ body {
     color: var(--primary);
 }
 .breadcrumb_sep {
-    color: #4a6278;
+    color: var(--on-muted);
 }
 .breadcrumb_current {
     color: var(--on-surface);
@@ -63,7 +62,7 @@ body {
     padding: 6px 14px;
     background: transparent;
     border: 1px solid var(--border-bright);
-    border-radius: 6px;
+    border-radius: 3px;
     color: var(--on-muted);
     font-size: 13px;
     font-weight: 500;
@@ -99,11 +98,15 @@ body {
     gap: 16px;
 }
 .dash_title {
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--on-surface);
-    letter-spacing: -0.02em;
-    line-height: 1.2;
+    font-size: 34px;
+}
+.dash_title::after {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 3px;
+    margin-top: 12px;
+    background: var(--amber);
 }
 .dash_sub {
     font-size: 13px;
@@ -116,29 +119,27 @@ body {
     flex-shrink: 0;
 }
 .health_chip {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 16px;
+    border-top: 1px solid var(--border-strong);
+    padding: 10px 24px 0 0;
     display: flex;
     flex-direction: column;
     gap: 4px;
-    min-width: 90px;
+    min-width: 110px;
 }
 .health_label {
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--on-muted);
 }
 .health_value {
-    font-size: 22px;
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1;
     color: var(--on-surface);
-}
-.health_value.primary {
-    color: var(--primary);
+    font-variant-numeric: tabular-nums;
 }
 
 /* ── BENTO GRID ── */
@@ -149,12 +150,10 @@ body {
 }
 
 .bento_card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
+    border-top: 1px solid var(--border-strong);
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 
 .span_4 {
@@ -174,33 +173,32 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
     flex-shrink: 0;
 }
 .card_title {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--on-surface);
-    letter-spacing: -0.01em;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--on-muted);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
 }
 
 .btn_primary {
     padding: 7px 14px;
     background: var(--primary);
-    color: #001e2c;
-    border: none;
-    border-radius: 6px;
+    color: var(--on-primary);
+    border: 1px solid var(--primary);
+    border-radius: 3px;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     font-family: inherit;
     cursor: pointer;
     transition: all 0.15s;
     white-space: nowrap;
 }
 .btn_primary:hover {
-    background: #7dd3fc;
-    transform: translateY(-1px);
+    background: var(--primary-hover);
 }
 
 /* ── TABLES ── */
@@ -215,20 +213,19 @@ body {
     font-size: 13px;
 }
 .data_table thead {
-    background: var(--surface-high);
     border-bottom: 1px solid var(--border);
 }
 .data_table th {
-    padding: 9px 16px;
+    padding: 6px 16px 8px 0;
     text-align: left;
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--on-muted);
     letter-spacing: 0.07em;
     text-transform: uppercase;
 }
 .data_table td {
-    padding: 12px 16px;
+    padding: 12px 16px 12px 0;
     border-bottom: 1px solid var(--border);
     color: var(--on-surface);
     font-size: 13px;
@@ -247,21 +244,13 @@ body {
 }
 
 .team_dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--primary);
-    margin-right: 8px;
-    flex-shrink: 0;
+    display: none;
 }
 .team_name_cell {
-    display: flex;
-    align-items: center;
     font-weight: 600;
 }
 .team_slug_cell {
-    font-family: "JetBrains Mono", monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     color: var(--on-muted);
 }
@@ -279,20 +268,20 @@ body {
     padding: 2px 8px;
     border-radius: 4px;
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }
 .role_owner {
-    background: rgba(56, 189, 248, 0.15);
+    background: var(--primary-glow);
     color: var(--primary);
 }
 .role_admin {
-    background: rgba(168, 85, 247, 0.15);
-    color: #a855f7;
+    background: var(--surface-high);
+    color: var(--on-muted);
 }
 .role_member {
-    background: rgba(122, 147, 170, 0.1);
+    background: var(--surface-high);
     color: var(--on-muted);
 }
 
@@ -315,8 +304,8 @@ body {
 .empty_state {
     color: var(--on-muted);
     font-size: 13px;
-    text-align: center;
-    padding: 32px 16px;
+    text-align: left;
+    padding: 24px 0;
 }
 
 /* ── ACTIVITY FEED ── */
@@ -328,23 +317,14 @@ body {
 .activity_item {
     display: flex;
     gap: 12px;
-    padding: 10px 20px;
-    transition: background 0.15s;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
 }
-.activity_item:hover {
-    background: var(--surface-high);
+.activity_item:last-child {
+    border-bottom: none;
 }
 .activity_icon {
-    width: 30px;
-    height: 30px;
-    border-radius: 6px;
-    background: var(--surface-high);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    flex-shrink: 0;
-    margin-top: 1px;
+    display: none;
 }
 .activity_body {
     flex: 1;
@@ -362,7 +342,7 @@ body {
     font-size: 11px;
     color: var(--on-muted);
     margin-top: 3px;
-    font-family: "JetBrains Mono", monospace;
+    font-family: var(--font-mono);
 }
 
 /* ── ORG INFO CARD ── */
@@ -374,7 +354,7 @@ body {
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    padding: 10px 20px;
+    padding: 10px 0;
     border-bottom: 1px solid var(--border);
 }
 .info_row:last-child {
@@ -382,7 +362,7 @@ body {
 }
 .info_label {
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--on-muted);
@@ -395,20 +375,20 @@ body {
     flex: 1;
 }
 .info_value.mono {
-    font-family: "JetBrains Mono", monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
 }
 
 .danger_zone {
     border-top: 1px solid var(--border);
-    padding: 14px 20px;
+    padding: 14px 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 .danger_label {
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--error);
@@ -418,7 +398,7 @@ body {
     padding: 7px 14px;
     background: transparent;
     border: 1px solid var(--error);
-    border-radius: 6px;
+    border-radius: 3px;
     color: var(--error);
     font-size: 12px;
     font-weight: 600;
@@ -428,7 +408,7 @@ body {
 }
 .btn_danger_solid:hover {
     background: var(--error);
-    color: white;
+    color: var(--on-primary);
 }
 
 /* ── MODAL ── */
@@ -442,15 +422,16 @@ body {
 select {
     width: 100%;
     padding: 10px 14px;
-    background: var(--bg);
+    background: var(--field);
     border: 1px solid var(--border-bright);
-    border-radius: 6px;
+    border-radius: 3px;
     color: var(--on-surface);
     font-size: 14px;
     font-family: inherit;
     outline: none;
     cursor: pointer;
     appearance: none;
+    min-height: 44px;
     transition: border-color 0.15s;
 }
 select:focus {

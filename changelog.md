@@ -2,6 +2,26 @@
 
 All notable changes to Clustra are documented here.
 
+## [1.2.0] - 2026-12-28
+
+### Changed
+
+- Frontend restyled on a paper and ink palette with Newsreader headings, Schibsted Grotesk text and JetBrains Mono for slugs and timestamps. Light by default, dark through `prefers-color-scheme`. Every colour is a custom property in `frontend/static/css/styles.css`; the page stylesheets no longer carry raw colour values.
+- Gradients, glows, drop shadows, blur and hover lifts removed. The organisation dashboard's cards are now ruled sections, the team and member counts are figures on a rule, and the activity feed uses a coloured dot instead of an icon box.
+- Sidebar: flat, amber bar on the active item, outline avatar and brand mark.
+- Login, signup and reset pages: no boxed form, serif title with the amber rule, 44px fields and buttons.
+- Copy fixes the old `text-transform: capitalize` body rule had been masking: "Log out", "Send reset link", "Return to sign in", "Sign up". The reset page title no longer says "Sign In".
+- README screenshots retaken.
+
+### Added
+
+- Security headers on every response: `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and `Strict-Transport-Security` when the request or the proxy says HTTPS.
+- `tests/test_headers.py`.
+
+### Fixed
+
+- `body { text-transform: capitalize }` capitalised every word on every page, including slugs, emails and descriptions. Removed.
+
 ## [1.1.0] - 2026-12-28
 
 ### Fixed

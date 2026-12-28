@@ -1,13 +1,12 @@
 @import url('/static/css/styles.css');
 @import url('/static/css/sidebar.css');
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
 
 body { display: flex; height: 100vh; overflow: hidden; }
 .main { flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100vh; overflow: hidden; }
 
 .page_header {
     height: 52px;
-    background: #0d1c2d;
+    background: var(--bg);
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
@@ -15,10 +14,10 @@ body { display: flex; height: 100vh; overflow: hidden; }
     gap: 14px;
     flex-shrink: 0;
 }
-.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 12px; font-family: var(--font-mono); }
 .breadcrumb_link { color: var(--on-muted); text-decoration: none; transition: color 0.15s; }
 .breadcrumb_link:hover { color: var(--primary); }
-.breadcrumb_sep { color: #4a6278; }
+.breadcrumb_sep { color: var(--on-muted); }
 .breadcrumb_current { color: var(--on-surface); font-weight: 600; }
 
 .content { flex: 1; overflow-y: auto; padding: 40px; background: var(--bg); }
@@ -26,14 +25,14 @@ body { display: flex; height: 100vh; overflow: hidden; }
 .settings_section { max-width: 600px; }
 
 .section_header { margin-bottom: 20px; }
-.section_title { font-size: 16px; font-weight: 700; color: var(--on-surface); letter-spacing: -0.01em; }
+.section_title { font-size: 16px; font-weight: 600; color: var(--on-surface); letter-spacing: -0.01em; }
 .section_sub { font-size: 13px; color: var(--on-muted); margin-top: 4px; }
 .danger_title { color: var(--error); }
 
 .settings_form {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 4px;
     padding: 24px;
     display: flex;
     flex-direction: column;
@@ -54,16 +53,16 @@ body { display: flex; height: 100vh; overflow: hidden; }
 .btn_primary {
     padding: 9px 20px;
     background: var(--primary);
-    color: #001e2c;
-    border: none;
-    border-radius: 6px;
+    color: var(--on-primary);
+    border: 1px solid var(--primary);
+    border-radius: 3px;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     font-family: inherit;
     cursor: pointer;
     transition: all 0.15s;
 }
-.btn_primary:hover { background: #7dd3fc; }
+.btn_primary:hover { background: var(--primary-hover); }
 
 .feedback_msg { font-size: 13px; color: var(--primary); }
 .feedback_msg.error { color: var(--error); }
@@ -79,8 +78,8 @@ body { display: flex; height: 100vh; overflow: hidden; }
 
 .danger_card {
     background: var(--surface);
-    border: 1px solid rgba(239,68,68,0.2);
-    border-radius: 10px;
+    border: 1px solid var(--error-tint);
+    border-radius: 4px;
     overflow: hidden;
 }
 .danger_item {
@@ -97,7 +96,7 @@ body { display: flex; height: 100vh; overflow: hidden; }
     padding: 8px 16px;
     background: transparent;
     border: 1px solid var(--error);
-    border-radius: 6px;
+    border-radius: 3px;
     color: var(--error);
     font-size: 13px;
     font-weight: 600;
@@ -107,16 +106,16 @@ body { display: flex; height: 100vh; overflow: hidden; }
     white-space: nowrap;
     flex-shrink: 0;
 }
-.btn_danger:hover { background: var(--error); color: white; }
+.btn_danger:hover { background: var(--error); color: var(--on-primary); }
 
 .btn_danger_modal {
     padding: 9px 18px;
     background: var(--error);
     border: none;
-    border-radius: 6px;
-    color: white;
+    border-radius: 3px;
+    color: var(--on-primary);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     font-family: inherit;
     cursor: pointer;
     transition: all 0.15s;

@@ -1,6 +1,5 @@
 @import url("/static/css/styles.css");
 @import url("/static/css/sidebar.css");
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap");
 
 /* ── LAYOUT ── */
 body {
@@ -21,7 +20,7 @@ body {
 /* ── HEADER ── */
 .page_header {
     height: 52px;
-    background: #0d1c2d;
+    background: var(--bg);
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
@@ -35,7 +34,7 @@ body {
     align-items: center;
     gap: 6px;
     font-size: 12px;
-    font-family: "JetBrains Mono", monospace;
+    font-family: var(--font-mono);
 }
 .breadcrumb_link {
     color: var(--on-muted);
@@ -46,7 +45,7 @@ body {
     color: var(--primary);
 }
 .breadcrumb_sep {
-    color: #4a6278;
+    color: var(--on-muted);
 }
 
 /* ── TEAM SWITCHER ── */
@@ -63,7 +62,7 @@ body {
     color: var(--on-surface);
     font-size: 12px;
     font-weight: 600;
-    font-family: "JetBrains Mono", monospace;
+    font-family: var(--font-mono);
     cursor: pointer;
     padding: 4px 6px;
     border-radius: 4px;
@@ -88,10 +87,9 @@ body {
     left: 0;
     background: var(--surface);
     border: 1px solid var(--border-bright);
-    border-radius: 8px;
+    border-radius: 4px;
     min-width: 200px;
     z-index: 100;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     overflow: hidden;
 }
 
@@ -145,26 +143,25 @@ body {
 .btn_primary {
     padding: 7px 14px;
     background: var(--primary);
-    color: #001e2c;
-    border: none;
-    border-radius: 6px;
+    color: var(--on-primary);
+    border: 1px solid var(--primary);
+    border-radius: 3px;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     font-family: inherit;
     cursor: pointer;
     transition: all 0.15s;
     white-space: nowrap;
 }
 .btn_primary:hover {
-    background: #7dd3fc;
-    transform: translateY(-1px);
+    background: var(--primary-hover);
 }
 
 .btn_outline {
     padding: 6px 14px;
     background: transparent;
     border: 1px solid var(--border-bright);
-    border-radius: 6px;
+    border-radius: 3px;
     color: var(--on-muted);
     font-size: 12px;
     font-weight: 500;
@@ -212,7 +209,7 @@ body {
 .bento_card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 4px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -286,7 +283,7 @@ body {
 .project_icon {
     width: 36px;
     height: 36px;
-    border-radius: 8px;
+    border-radius: 4px;
     background: var(--surface-high);
     display: flex;
     align-items: center;
@@ -345,15 +342,15 @@ body {
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #0ea5e9, #818cf8);
+    background: var(--primary);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 10px;
-    font-weight: 700;
-    color: white;
+    font-weight: 600;
+    color: var(--on-primary);
     flex-shrink: 0;
-    font-family: "JetBrains Mono", monospace;
+    font-family: var(--font-mono);
 }
 .member_info {
     flex: 1;
@@ -361,7 +358,7 @@ body {
 }
 .member_id {
     font-size: 11px;
-    font-family: "JetBrains Mono", monospace;
+    font-family: var(--font-mono);
     color: var(--on-surface);
     white-space: nowrap;
     overflow: hidden;
@@ -373,21 +370,21 @@ body {
     padding: 2px 7px;
     border-radius: 4px;
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     flex-shrink: 0;
 }
 .role_lead {
-    background: rgba(56, 189, 248, 0.15);
+    background: var(--primary-glow);
     color: var(--primary);
 }
 .role_contributor {
-    background: rgba(168, 85, 247, 0.15);
-    color: #a855f7;
+    background: var(--surface-high);
+    color: var(--on-muted);
 }
 .role_viewer {
-    background: rgba(122, 147, 170, 0.1);
+    background: var(--surface-high);
     color: var(--on-muted);
 }
 
@@ -407,7 +404,7 @@ body {
 }
 .info_label {
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--on-muted);
@@ -420,7 +417,7 @@ body {
     flex: 1;
 }
 .info_value.mono {
-    font-family: "JetBrains Mono", monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
 }
 
@@ -441,7 +438,7 @@ body {
 }
 .stat_value {
     font-size: 36px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--on-surface);
     letter-spacing: -0.02em;
     line-height: 1;
@@ -463,7 +460,7 @@ select {
     padding: 10px 14px;
     background: var(--bg);
     border: 1px solid var(--border-bright);
-    border-radius: 6px;
+    border-radius: 3px;
     color: var(--on-surface);
     font-size: 14px;
     font-family: inherit;
@@ -496,7 +493,7 @@ select:focus {
 }
 .danger_label {
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--error);
@@ -506,7 +503,7 @@ select:focus {
     padding: 7px 14px;
     background: transparent;
     border: 1px solid var(--error);
-    border-radius: 6px;
+    border-radius: 3px;
     color: var(--error);
     font-size: 12px;
     font-weight: 600;
@@ -516,7 +513,7 @@ select:focus {
 }
 .btn_danger_solid:hover {
     background: var(--error);
-    color: white;
+    color: var(--on-primary);
 }
 
 /* ── FORM FIELDS ── */
