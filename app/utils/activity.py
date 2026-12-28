@@ -10,7 +10,8 @@ async def log_activity(
     model_type: ModelType,
     model_id: UUID,
     org_id: UUID,
-    db: AsyncSession
+    db: AsyncSession,
+    model_name: str | None = None,
 ):
     activity = Activity(
         user_id=user_id,
@@ -18,6 +19,7 @@ async def log_activity(
         model_type=model_type,
         model_id=model_id,
         org_id=org_id,
+        model_name=model_name,
     )
     db.add(activity)
     await db.flush()

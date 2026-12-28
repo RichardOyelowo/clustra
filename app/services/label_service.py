@@ -64,6 +64,7 @@ class LabelService:
             label.id,
             org_id,
             db,
+            model_name=label.name,
         )
         await db.commit()
         await db.refresh(label)
@@ -170,6 +171,7 @@ class LabelService:
             label.id,
             org_id,
             db,
+            model_name=label.name,
         )
         await db.commit()
         await db.refresh(label)
@@ -212,6 +214,7 @@ class LabelService:
             label.id,
             org_id,
             db,
+            model_name=label.name,
         )
         await db.delete(label)
         await db.commit()
@@ -284,6 +287,7 @@ class LabelService:
             task_label.id,
             org_id,
             db,
+            model_name=label.name,
         )
         await db.commit()
         await db.refresh(task_label)
@@ -404,6 +408,7 @@ class LabelService:
             task_label.id,
             org_id,
             db,
+            model_name=label.name,
         )
         await db.delete(task_label)
         await db.commit()

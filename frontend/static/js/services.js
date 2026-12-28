@@ -122,3 +122,50 @@ export async function getTeamMemberCandidates(orgId, teamId) {
 }
 
 
+
+
+const roleCache = {};
+
+// The signed-in user's role in an organization, capitalised for the sidebar.
+export async function getOrgRole(orgId, userId) {
+    const key = `${orgId}:${userId}`;
+    if (roleCache[key]) return roleCache[key];
+    const members = await getOrgMembers(orgId);
+    const me = members.find((m) => m.user_id === userId);
+    const role = me ? me.role.charAt(0).toUpperCase() + me.role.slice(1) : "Member";
+    roleCache[key] = role;
+    return role;
+}
+
+const HTML_ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "\u0027": "&#39;" };
+
+export function escapeHtml(text) {
+    return String(text ?? "").replace(/[&<>"\u0027]/g, (c) => HTML_ESCAPES[c]);
+}
+
+const ACTIVITY_NOUNS = {
+    organizations: "the organization",
+    teams: "team",
+    projects: "project",
+    tasks: "task",
+    labels: "label",
+    milestones: "milestone",
+    users: "user",
+};
+
+// One readable clause for an activity row, as HTML:
+// "created task <strong>Backfill quake feed</strong>". Member and task-label
+// events have no stored name, so they get a fixed phrase.
+export function describeActivity(a) {
+    const name = a.model_name ? ` <strong>${escapeHtml(a.model_name)}</strong>` : "";
+    switch (a.model_type) {
+        case "organization_members":
+            return a.action === "created" ? "added a member" : a.action === "deleted" ? "removed a member" : "changed a member";
+        case "teammembers":
+            return a.action === "created" ? "added a team member" : a.action === "deleted" ? "removed a team member" : "changed a team member";
+        case "tasklabels":
+            return a.action === "created" ? `labelled a task${name}` : `removed label${name} from a task`;
+        default:
+            return `${a.action} ${ACTIVITY_NOUNS[a.model_type] ?? a.model_type}${name}`;
+    }
+}

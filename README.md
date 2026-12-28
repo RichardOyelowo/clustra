@@ -312,16 +312,18 @@ Every create, update, and delete across all resource types writes an activity en
 - `action`: created, updated, or deleted
 - `model_type`: which resource type (organizations, teams, projects, tasks, labels, milestones, organization_members, team_members)
 - `model_id`: the ID of the affected record
+- `model_name`: the record's name or title at the time, so the feed still reads "deleted project weather" after the row is gone. Member and task-label events carry no name.
 - `org_id`: which organization this activity belongs to
 - `created_at`: timestamp
 
 ```python
-async def log_activity(user_id, action, model_type, model_id, org_id, db: AsyncSession):
+async def log_activity(user_id, action, model_type, model_id, org_id, db: AsyncSession, model_name=None):
     activity = Activity(
         user_id=user_id,
         action=action,
         model_type=model_type,
         model_id=model_id,
+        model_name=model_name,
         org_id=org_id,
     )
     db.add(activity)

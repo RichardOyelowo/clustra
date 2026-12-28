@@ -54,6 +54,7 @@ class ProjectService:
             project.id,
             org_id,
             db,
+            model_name=project.name,
         )
         await db.commit()
         await db.refresh(project)
@@ -140,6 +141,7 @@ class ProjectService:
             project.id,
             org_id,
             db,
+            model_name=project.name,
         )
         await db.commit()
         await db.refresh(project)
@@ -167,6 +169,7 @@ class ProjectService:
             project.id,
             org_id,
             db,
+            model_name=project.name,
         )
         await db.delete(project)
         await db.commit()

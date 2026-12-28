@@ -45,6 +45,9 @@ class Activity(Base, TimeStamp):
         String, default="organization", nullable=False
     )
     model_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False)
+    # Name or title of the record at the time of the event, so the feed can
+    # still say what happened after the record is deleted.
+    model_name: Mapped[str | None] = mapped_column(String, nullable=True)
     org_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), ForeignKey("organizations.id", ondelete="CASCADE")
     )

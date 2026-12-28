@@ -2,6 +2,19 @@
 
 All notable changes to Clustra are documented here.
 
+## [1.2.2] - 2026-12-28
+
+### Added
+
+- `activities.model_name` (migration `3f1c2b9d8a47`): the name or title of the record at the time of the event. Every create, update and delete of an organization, team, project, task, label or milestone stores it, so the feed reads "deleted project weather" instead of "deleted : projects", and still does after the record is gone. Returned as `model_name` on the activity endpoints.
+- `tests/test_activity.py`: two tests for the stored name, one after a delete.
+
+### Fixed
+
+- Sidebar showed every signed-in user as "Member". It now shows the user's organization role.
+- Sidebar counts showed 0 for lists the page had not loaded. A count now appears only when the page knows it.
+- Activity rows on the organization page and the activity page repeated the user's name under the sentence.
+
 ## [1.2.1] - 2026-12-28
 
 ### Changed

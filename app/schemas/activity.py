@@ -19,4 +19,5 @@ class ActivityResponse(BaseResponse):
     action: ActivityType
     model_type: ModelType
     model_id: uuid.UUID
+    model_name: str | None = None
     org_id: uuid.UUID

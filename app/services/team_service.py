@@ -49,6 +49,7 @@ class TeamService:
             team.id,
             org_id,
             db,
+            model_name=team.name,
         )
 
         await db.commit()
@@ -118,6 +119,7 @@ class TeamService:
             team.id,
             org_id,
             db,
+            model_name=team.name,
         )
         await db.commit()
         await db.refresh(team)
@@ -141,6 +143,7 @@ class TeamService:
             team.id,
             org_id,
             db,
+            model_name=team.name,
         )
         await db.delete(team)
         await db.commit()

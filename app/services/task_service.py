@@ -57,6 +57,7 @@ class TaskService:
             task.id,
             org_id,
             db,
+            model_name=task.name,
         )
         await db.commit()
         await db.refresh(task)
@@ -157,6 +158,7 @@ class TaskService:
             task.id,
             org_id,
             db,
+            model_name=task.name,
         )
         await db.commit()
         await db.refresh(task)
@@ -196,6 +198,7 @@ class TaskService:
             task.id,
             org_id,
             db,
+            model_name=task.name,
         )
         await db.delete(task)
         await db.commit()

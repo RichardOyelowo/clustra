@@ -54,7 +54,7 @@ function navItem(item, label, count, config, isActive, icon_name) {
     }
 
     const countHTML =
-        count !== undefined ? `<span class="nav_badge">${count}</span>` : "";
+        typeof count === "number" ? `<span class="nav_badge">${count}</span>` : "";
 
     if (!enabled) {
         return `<span class="nav_item disabled" title="${reason}"><span>${label}</span>${countHTML}</span>`;

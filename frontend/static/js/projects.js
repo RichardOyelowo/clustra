@@ -1,6 +1,6 @@
 import { requireAuth } from "./auth.js";
 import { renderSidebar } from "./sidebar.js";
-import { getOrg, getTeams, getProjects, getUser } from "./services.js";
+import { getOrg, getTeams, getProjects, getUser, getOrgRole } from "./services.js";
 import API from "./api.js";
 
 await requireAuth();
@@ -77,13 +77,13 @@ async function init() {
         counts: {
             teams: allTeams.length,
             projects: allProjects.length,
-            tasks: 0,
-            milestones: 0,
+            tasks: null,
+            milestones: null,
         },
         user: {
             initial: currentUser.full_name.charAt(0).toUpperCase(),
             name: currentUser.full_name,
-            role: "Member",
+            role: await getOrgRole(orgId, currentUser.id),
         },
     });
 

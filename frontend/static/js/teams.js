@@ -1,15 +1,7 @@
 import API from "./api.js";
 import { requireAuth } from "./auth.js";
 import { renderSidebar } from "./sidebar.js";
-import {
-    getUser,
-    getOrg,
-    getTeams,
-    getUserInfo,
-    getProjects,
-    getTeamMembers,
-    getTeamMemberCandidates
-} from "./services.js";
+import { getUser, getOrg, getTeams, getUserInfo, getProjects, getTeamMembers, getTeamMemberCandidates, getOrgRole } from "./services.js";
 
 await requireAuth();
 
@@ -65,14 +57,14 @@ async function init() {
         activePage: "teams",
         counts: {
             teams: allTeams.length,
-            projects: 0,
-            tasks: 0,
-            milestones: 0,
+            projects: null,
+            tasks: null,
+            milestones: null,
         },
         user: {
             initial: currentUser.full_name.charAt(0).toUpperCase(),
             name: currentUser.full_name,
-            role: "Member",
+            role: await getOrgRole(orgId, currentUser.id),
         },
     });
 
@@ -248,13 +240,13 @@ async function loadTeam(teamId) {
         counts: {
             teams: allTeams.length,
             projects: projects.length,
-            tasks: 0,
-            milestones: 0,
+            tasks: null,
+            milestones: null,
         },
         user: {
             initial: currentUser.full_name.charAt(0).toUpperCase(),
             name: currentUser.full_name,
-            role: "Member",
+            role: await getOrgRole(orgId, currentUser.id),
         },
     });
 

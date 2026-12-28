@@ -1,6 +1,6 @@
 import { renderSidebar } from "./sidebar.js";
 import { requireAuth, logout } from "./auth.js";
-import { getUser, getUserInfo } from "./services.js";
+import { getUser, getUserInfo, getTeams, getOrgRole, describeActivity } from "./services.js";
 import API from "./api.js";
 
 await requireAuth();
@@ -93,11 +93,10 @@ async function renderActivity(activities) {
                     <div class="activity_icon">${icons[a.action] ?? "⚡"}</div>
                     <div class="activity_body">
                         <div class="activity_text">
-                            <strong>${a.action}</strong>
-                            ${a.model_type.toLowerCase().replace("_", " ")}
+                            <strong>${user.full_name}</strong> ${describeActivity(a)}
                         </div>
                         <div class="activity_meta">
-                            ${user.full_name} · ${new Date(a.created_at).toLocaleDateString()}
+                            ${new Date(a.created_at).toLocaleDateString()}
                         </div>
                     </div>
                 </div>
@@ -121,6 +120,7 @@ async function init() {
 
     if (!org) return;
 
+    const sidebarTeams = await getTeams(orgId);
     renderSidebar({
         orgId: orgId,
         orgName: org.name,
@@ -128,15 +128,15 @@ async function init() {
         projectId: null,
         activePage: "org",
         counts: {
-            teams: 0,
-            projects: 0,
-            tasks: 0,
-            milestones: 0,
+            teams: sidebarTeams.length,
+            projects: null,
+            tasks: null,
+            milestones: null,
         },
         user: {
             initial: user.full_name.charAt(0).toUpperCase(),
             name: user.full_name,
-            role: "Member",
+            role: await getOrgRole(orgId, user.id),
         },
     });
 

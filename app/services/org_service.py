@@ -67,6 +67,7 @@ class OrgService:
             org.id,
             org.id,
             db,
+            model_name=org.name,
         )
         await log_activity(
             current_user,
@@ -124,6 +125,7 @@ class OrgService:
             org.id,
             org_id,
             db,
+            model_name=org.name,
         )
         await db.commit()
         await db.refresh(org)
@@ -151,6 +153,7 @@ class OrgService:
             org.id,
             org_id,
             db,
+            model_name=org.name,
         )
         await db.delete(org)
         await db.commit()

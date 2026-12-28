@@ -1,6 +1,6 @@
 import { requireAuth } from "./auth.js";
 import { renderSidebar } from "./sidebar.js";
-import { getOrg, getTeams, getUser, getUserInfo } from "./services.js";
+import { getOrg, getTeams, getUser, getUserInfo, getOrgRole, describeActivity } from "./services.js";
 import API from "./api.js";
 
 await requireAuth();
@@ -44,14 +44,14 @@ async function loadActivity() {
         activePage: "activity",
         counts: {
             teams: allTeams.length,
-            projects: 0,
-            tasks: 0,
-            milestones: 0,
+            projects: null,
+            tasks: null,
+            milestones: null,
         },
         user: {
             initial: currentUser.full_name.charAt(0).toUpperCase(),
             name: currentUser.full_name,
-            role: "Member",
+            role: await getOrgRole(orgId, currentUser.id),
         },
     });
 
@@ -84,11 +84,9 @@ async function renderFeed(activities) {
                     </div>
                     <div class="activity_body">
                         <div class="activity_text">
-                            <strong>${a.action}</strong> :
-                            <span class="activity_model">${a.model_type.toLowerCase().replace("_", " ")}</span>
+                            <strong>${user.full_name}</strong> ${describeActivity(a)}
                         </div>
                         <div class="activity_meta">
-                            <span class="activity_user">${user.full_name}</span>
                             <span class="activity_time">${new Date(a.created_at).toLocaleString()}</span>
                         </div>
                     </div>

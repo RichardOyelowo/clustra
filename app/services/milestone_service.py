@@ -59,6 +59,7 @@ class MilestoneService:
             milestone.id,
             org_id,
             db,
+            model_name=milestone.title,
         )
         await db.commit()
         await db.refresh(milestone)
@@ -161,6 +162,7 @@ class MilestoneService:
             milestone.id,
             org_id,
             db,
+            model_name=milestone.title,
         )
         await db.commit()
         await db.refresh(milestone)
@@ -201,6 +203,7 @@ class MilestoneService:
             milestone.id,
             org_id,
             db,
+            model_name=milestone.title,
         )
         await db.delete(milestone)
         await db.commit()
