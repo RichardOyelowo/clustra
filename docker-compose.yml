@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: clustra
+      POSTGRES_PASSWORD: clustra
+      POSTGRES_DB: clustra
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clustra"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      database_url: postgresql+asyncpg://clustra:clustra@db:5432/clustra
+      test_database_url: postgresql+asyncpg://clustra:clustra@db:5432/clustra
+      secret_key: ${SECRET_KEY:-change-me-to-a-real-32-byte-secret-before-exposing}
+      access_token_expiry: 15
+      refresh_token_expiry: 7
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
