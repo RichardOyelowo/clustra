@@ -6,7 +6,7 @@ fastapi
 uvicorn
 pydantic
 aiofiles
-sqlalchemy
+sqlalchemy[asyncio]
 python-dotenv
 pytest-asyncio
 python-multipart

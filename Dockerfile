@@ -10,6 +10,8 @@ EXPOSE 8000
 
 COPY ./app /code/app
 
+COPY ./frontend /code/frontend
+
 COPY ./alembic /code/alembic
 
 COPY ./alembic.ini /code/alembic.ini
