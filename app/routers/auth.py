@@ -1,12 +1,14 @@
-from fastapi.security import OAuth2PasswordRequestForm
-from sqlalchemy.ext.asyncio import AsyncSession
-from ..schemas import UserCreate, UserResponse
-from fastapi import APIRouter, Depends, Response, Request, HTTPException
-from ..dependencies import get_oauth
-from ..services import AuthService
-from gatevault import OAuthHandler
-from ..database import db_session
 from typing import Annotated
+
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi.security import OAuth2PasswordRequestForm
+from gatevault import OAuthHandler
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from ..database import db_session
+from ..dependencies import get_oauth
+from ..schemas import UserCreate, UserResponse
+from ..services import AuthService
 
 auth_router = APIRouter()
 auth_service = AuthService()
