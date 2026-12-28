@@ -7,9 +7,3 @@ venv
 
 .env
 *.env
-*.yml
-/*.yml
-
-# stop running while building
-.github/workflows/*
-
