@@ -1,6 +1,8 @@
 # Clustra
 
-> Multi-tenant project management API and frontend built with FastAPI, PostgreSQL, async SQLAlchemy, and role-based access control. The frontend is vanilla JavaScript with ES Modules — no framework, no component library, no build step.
+> Multi-tenant project management API and frontend built with FastAPI, PostgreSQL, async SQLAlchemy, and role-based access control. The frontend is vanilla JavaScript with ES Modules: no framework, no component library, no build step.
+
+[![CI](https://github.com/RichardOyelowo/clustra/actions/workflows/ci.yml/badge.svg)](https://github.com/RichardOyelowo/clustra/actions/workflows/ci.yml)
 
 ## Table of Contents
 
@@ -35,7 +37,7 @@
 
 Clustra is a project management platform built around strict tenant isolation and clear service boundaries. Every resource belongs to an organization. Every permission check happens before data is read or written. The backend was built to be correct under real use, not just functional in a demo.
 
-The frontend is vanilla JavaScript — no React, no Vue, no Tailwind. This was a deliberate choice to understand what the browser actually gives you before reaching for abstractions. It connects directly to the FastAPI backend with no intermediary.
+The frontend is vanilla JavaScript: no React, no Vue, no Tailwind. This was a deliberate choice to understand what the browser actually gives you before reaching for abstractions. It connects directly to the FastAPI backend with no intermediary.
 
 ---
 
@@ -79,9 +81,9 @@ Activity is logged at the organization level and covers every resource type. Lab
 - PostgreSQL
 - Pydantic v2
 - Alembic (migrations)
-- gatevault (JWT auth — `pip install richard-gatevault`)
+- gatevault (JWT auth, `pip install richard-gatevault`)
 - Docker
-- pytest-asyncio (47 tests passing)
+- pytest-asyncio (63 integration tests against a real Postgres)
 
 **Frontend**
 - Vanilla JavaScript with ES Modules
@@ -108,9 +110,9 @@ tests/          async integration tests
 alembic/        database migrations
 ```
 
-Routers handle HTTP only — path params, request validation, response serialization. Every route delegates immediately to a service method. Services own all business logic, permission checks, and database operations. This separation means the HTTP layer is thin and the logic layer is testable without an HTTP client.
+Routers handle HTTP only: path params, request validation, response serialization. Every route delegates immediately to a service method. Services own all business logic, permission checks, and database operations. This separation means the HTTP layer is thin and the logic layer is testable without an HTTP client.
 
-Permission utilities in `app/utils/permissions.py` are centralized. Role checks are not written inline in service methods — they call `check_org_membership()` or `check_team_membership()` with the required role set. This keeps permission logic auditable in one place.
+Permission utilities in `app/utils/permissions.py` are centralized. Role checks are not written inline in service methods, they call `check_org_membership()` or `check_team_membership()` with the required role set. This keeps permission logic auditable in one place.
 
 `db.commit()` expires every attribute on the objects involved, so touching an attribute like `team.id` right after a commit and before `db.refresh()` triggers a lazy reload outside of an await, which async SQLAlchemy can't do safely. This surfaced once as a `MissingGreenlet` error on team creation, traced to a leftover debug query sitting between the commit and the refresh. The fix is ordering: commit, then refresh, then touch attributes, never the other way around.
 
@@ -258,7 +260,7 @@ When a user creates a team they are automatically added as a TeamMember with the
 
 Org membership is a prerequisite for team membership. A user cannot belong to a team without first belonging to that team's organization. This is enforced at the service layer and at the database level through the membership hierarchy.
 
-The original design allowed adding users directly to teams without checking org membership first. This was corrected mid-build. The team member candidate endpoint now returns org members minus existing team members — not all system users. This means every user who can be added to a team is guaranteed to already be an org member.
+The original design allowed adding users directly to teams without checking org membership first. This was corrected mid-build. The team member candidate endpoint now returns org members minus existing team members, not all system users. This means every user who can be added to a team is guaranteed to already be an org member.
 
 ```python
 async def get_team_member_candidates(self, org_id: UUID, team_id: UUID, db: AsyncSession):
@@ -298,7 +300,7 @@ async def check_org_membership(org_id: UUID, user_id: UUID, allowed_roles: set, 
     return member
 ```
 
-Cross-tenant data access is not possible by design. It is not prevented only by route-level checks that could be bypassed — the filter exists at the query construction level regardless of how the route is called.
+Cross-tenant data access is not possible by design. It is not prevented only by route-level checks that could be bypassed, the filter exists at the query construction level regardless of how the route is called.
 
 ---
 
@@ -306,12 +308,12 @@ Cross-tenant data access is not possible by design. It is not prevented only by 
 
 Every create, update, and delete across all resource types writes an activity entry. The activity record stores:
 
-- `user_id` — who took the action
-- `action` — created, updated, or deleted
-- `model_type` — which resource type (organizations, teams, projects, tasks, labels, milestones, organization_members, team_members)
-- `model_id` — the ID of the affected record
-- `org_id` — which organization this activity belongs to
-- `created_at` — timestamp
+- `user_id`: who took the action
+- `action`: created, updated, or deleted
+- `model_type`: which resource type (organizations, teams, projects, tasks, labels, milestones, organization_members, team_members)
+- `model_id`: the ID of the affected record
+- `org_id`: which organization this activity belongs to
+- `created_at`: timestamp
 
 ```python
 async def log_activity(user_id, action, model_type, model_id, org_id, db: AsyncSession):
@@ -373,12 +375,12 @@ frontend/
     css/
       styles.css        shared design tokens, reset, navbar, modal, form, button styles
       sidebar.css       shared sidebar component styles
-      {page}.css        page-specific styles — each imports styles.css and sidebar.css
+      {page}.css        page-specific styles, each imports styles.css and sidebar.css
     js/
       api.js            HTTP client for GET/POST/PATCH/DELETE, attaches the in-memory
                         access token and retries once through a refresh on a 401
       auth.js           in-memory access token, requireAuth(), refreshAccessToken(), logout()
-      sidebar.js        renderSidebar(config) — builds and injects sidebar HTML
+      sidebar.js        renderSidebar(config), builds and injects sidebar HTML
       services.js       data fetching helpers with error handling and user caching
       {page}.js         page logic
   {page}.html
@@ -400,7 +402,7 @@ The access token lives in a module level variable, not localStorage, so it does 
 
 ## Sidebar
 
-The sidebar is a single shared component. `renderSidebar(config)` builds the full sidebar HTML string and injects it into `#sidebar_mount` — a div that exists on every page except login, signup, and orgs. Nothing is duplicated across HTML files.
+The sidebar is a single shared component. `renderSidebar(config)` builds the full sidebar HTML string and injects it into `#sidebar_mount`, a div that exists on every page except login, signup, and orgs. Nothing is duplicated across HTML files.
 
 The config shape:
 
@@ -422,7 +424,7 @@ The config shape:
 
 Material Symbols are injected via a dynamically created `<link>` tag inside `renderSidebar`. The link is only added if it does not already exist in the document head.
 
-Logout is wired to the user row at the bottom of the sidebar after `mount.innerHTML` is set — it cannot be attached before because the element does not exist in the DOM until that point.
+Logout is wired to the user row at the bottom of the sidebar after `mount.innerHTML` is set. It cannot be attached before because the element does not exist in the DOM until that point.
 
 ---
 
@@ -461,7 +463,7 @@ async function init() {
 init()
 ```
 
-The sidebar always renders even when teams or projects do not exist yet. Empty states on each page include a link to where the missing item can be created. This means no page ever shows a blank sidebar — even a first-time user with no teams sees the sidebar correctly.
+The sidebar always renders even when teams or projects do not exist yet. Empty states on each page include a link to where the missing item can be created. This means no page ever shows a blank sidebar, even a first-time user with no teams sees the sidebar correctly.
 
 ---
 
@@ -477,7 +479,7 @@ getOrgMembers(orgId)                    // GET /orgs/{orgId}/members
 getTeamMembers(orgId, teamId)           // GET /orgs/{orgId}/teams/{teamId}/members
 getTeamMemberCandidates(orgId, teamId)  // GET /orgs/{orgId}/teams/{teamId}/members/candidates
 getUser()                               // GET /user/me
-getUserInfo(userId)                     // GET /user/{userId} — cached
+getUserInfo(userId)                     // GET /user/{userId}, cached
 ```
 
 `getUserInfo()` caches results in a module-level object:
@@ -513,7 +515,7 @@ async delete(url) {
 }
 ```
 
-If the user cancels, a synthetic 499 response is returned. All calling code checks `res.ok` before proceeding. Confirmation logic lives in one place — not duplicated across every delete handler on every page.
+If the user cancels, a synthetic 499 response is returned. All calling code checks `res.ok` before proceeding. Confirmation logic lives in one place, not duplicated across every delete handler on every page.
 
 ---
 
@@ -530,7 +532,7 @@ document.getElementById('add_member_btn').addEventListener('click', async () => 
 })
 ```
 
-A similar candidates pattern exists at the org level for adding org members — returning all system users who are not yet in the org.
+A similar candidates pattern exists at the org level for adding org members, returning all system users who are not yet in the org.
 
 ---
 
@@ -577,10 +579,10 @@ Open `http://localhost:8000` in your browser. The frontend is served directly by
 ## Docker
 
 ```bash
-docker compose up
+SECRET_KEY=$(python -c "import secrets; print(secrets.token_hex(32))") docker compose up --build
 ```
 
-The Dockerfile uses `python:3.12-slim`. The startup script runs `alembic upgrade head` before starting uvicorn so schema state is always synchronized when the container starts.
+Compose starts Postgres 16 with a persistent volume and the app on port 8000. The app waits for the database health check, then `start.sh` runs `alembic upgrade head` before uvicorn starts, so the schema always matches the code in the image. CI builds the same image on every push.
 
 ---
 
@@ -590,7 +592,7 @@ The Dockerfile uses `python:3.12-slim`. The startup script runs `alembic upgrade
 pytest
 ```
 
-47 tests passing. Tests cover organization CRUD, team CRUD, project CRUD, task CRUD, label and milestone operations, membership management, cascade deletes, activity logging, and permission boundary enforcement. Tests use `pytest-asyncio` with an async SQLAlchemy test session that rolls back after each test.
+63 tests. They cover organization CRUD, team CRUD, project CRUD, task CRUD, label and milestone operations, membership management, cascade deletes, activity logging, and permission boundary enforcement. Tests use `pytest-asyncio` with an async SQLAlchemy test session that rolls back after each test.
 
 ---
 
@@ -598,7 +600,7 @@ pytest
 
 **Backend:** complete. All models, schemas, services, routers, permissions, activity logging, migrations, and tests are done and passing.
 
-**Frontend:** functional. All pages connect to real API data. Full CRUD works across organizations, teams, projects, tasks, milestones, and labels. The frontend is intentionally unpolished in places — it was built to be correct before it was built to be beautiful. A redesign toward a richer dashboard layout is planned for v2 alongside a TypeScript migration.
+**Frontend:** functional. All pages connect to real API data. Full CRUD works across organizations, teams, projects, tasks, milestones, and labels. The frontend is intentionally unpolished in places, it was built to be correct before it was built to be beautiful. A redesign toward a richer dashboard layout is planned for v2 alongside a TypeScript migration.
 
 ---
 
@@ -613,6 +615,4 @@ These are real limitations that exist intentionally and are documented for v2:
 **Activity descriptions.** The activity feed shows action type and model type but not a human-readable description of what specifically changed. The `ActivityResponse` schema does not currently include a description field.
 
 ---
-
-*Built for the love of development by Richard Oyelowo*
 
